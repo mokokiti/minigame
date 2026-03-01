@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>TRIAL 10</title>
+<link rel="stylesheet" href="../css/common.css"></head>
+<body>
+<header><h1>TRIAL 10</h1><p>Endurance</p></header>
+<main>
+<p id="t">10</p>
+<button
+  onmousedown="h=true"
+  onmouseup="h=false"
+  onmouseleave="h=false"
+>HOLD</button>
+<p id="res"></p>
+<a href="../index.html">← BACK</a>
+</main>
+
+<script src="../js/core.js"></script>
+<script>
+const GAME_ID="game10";
+let time=10,h=false;
+const loop=setInterval(()=>{
+  if(h) time--;
+  t.textContent=time;
+  if(time<=0){
+    clearInterval(loop);
+    res.textContent="SUCCESS";
+    addResult(GAME_ID,200,true);
+  }
+},1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<script src="../js/core.js"></script>
+<script>
+const GAME_ID = "game01";
+
+const status = document.getElementById("status");
+const btn = document.getElementById("btn");
+const result = document.getElementById("result");
+
+let startTime = 0;
+let ready = false;
+
+// 待ち状態
+status.textContent = "WAIT...";
+btn.disabled = true;
+
+setTimeout(() => {
+  status.textContent = "CLICK!";
+  btn.disabled = false;
+  ready = true;
+  startTime = performance.now();
+}, 1000 + Math.random() * 2000);
+
+btn.onclick = () => {
+  if (!ready) return; // 早押し防止
+
+  const time = Math.floor(performance.now() - startTime);
+  result.textContent = time + " ms";
+
+  btn.disabled = true;
+  ready = false;
+
+  // スコア保存（core.js想定）
+  addResult(GAME_ID, Math.max(300 - time, 0), true);
+};
+</script>

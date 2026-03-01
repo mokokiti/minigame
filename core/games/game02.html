@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>TRIAL 02</title>
+<link rel="stylesheet" href="../css/common.css"></head>
+<body>
+<header><h1>TRIAL 02</h1><p>Click Rush</p></header>
+<main>
+<h2 id="cnt">0</h2>
+<button id="btn">CLICK</button>
+<p id="time">5</p>
+<a href="../index.html">← BACK</a>
+</main>
+
+<script src="../js/core.js"></script>
+<script>
+const GAME_ID="game02";
+let c=0,t=5;
+btn.onclick=()=>cnt.textContent=++c;
+const timer=setInterval(()=>{
+  time.textContent=--t;
+  if(t<=0){
+    clearInterval(timer);
+    btn.disabled=true;
+    addResult(GAME_ID,c,true);
+  }
+},1000);
+</script>
+</body>
+</html>

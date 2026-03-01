@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>TRIAL 03</title>
+<link rel="stylesheet" href="../css/common.css"></head>
+<body>
+<header><h1>TRIAL 03</h1><p>Memory</p></header>
+<main>
+<h2 id="num"></h2>
+<input id="inp">
+<button onclick="check()">OK</button>
+<p id="res"></p>
+<a href="../index.html">← BACK</a>
+</main>
+
+<script src="../js/core.js"></script>
+<script>
+const GAME_ID="game03";
+const n=Math.floor(100+Math.random()*900);
+num.textContent=n;
+setTimeout(()=>{
+  num.textContent="???";
+  inp.focus();
+},2000);
+
+function check(){
+  const ok=inp.value==n;
+  const score=ok?200:0;
+  res.textContent=ok?"SUCCESS":"FAIL";
+  addResult(GAME_ID,score,ok);
+}
+</script>
+</body>
+</html>

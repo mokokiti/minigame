@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>TRIAL 04</title>
+<link rel="stylesheet" href="../css/common.css"></head>
+<body>
+<header><h1>TRIAL 04</h1><p>Reverse</p></header>
+<main>
+<h2 id="dir"></h2>
+<button onclick="ans('L')">LEFT</button>
+<button onclick="ans('R')">RIGHT</button>
+<p id="res"></p>
+<a href="../index.html">← BACK</a>
+</main>
+
+<script src="../js/core.js"></script>
+<script>
+const GAME_ID="game04";
+const d=Math.random()<0.5?"LEFT":"RIGHT";
+dir.textContent=d;
+function ans(a){
+  const ok=(d==="LEFT"&&a==="R")||(d==="RIGHT"&&a==="L");
+  const score=ok?150:0;
+  res.textContent=ok?"SUCCESS":"FAIL";
+  addResult(GAME_ID,score,ok);
+}
+</script>
+</body>
+</html>

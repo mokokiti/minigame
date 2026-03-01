@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>TRIAL 06</title>
+<link rel="stylesheet" href="../css/common.css"></head>
+<body>
+<header><h1>TRIAL 06</h1><p>Math</p></header>
+<main>
+<p id="q"></p>
+<input id="a">
+<button onclick="check()">OK</button>
+<p id="res"></p>
+<a href="../index.html">← BACK</a>
+</main>
+
+<script src="../js/core.js"></script>
+<script>
+const GAME_ID="game06";
+const x=1+Math.floor(Math.random()*9);
+const y=1+Math.floor(Math.random()*9);
+q.textContent=`${x}+${y}=?`;
+
+function check(){
+  const ok=Number(a.value)==x+y;
+  const score=ok?100:0;
+  res.textContent=ok?"SUCCESS":"FAIL";
+  addResult(GAME_ID,score,ok);
+}
+</script>
+</body>
+</html>

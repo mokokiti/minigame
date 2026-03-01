@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRIAL 07</title>
+<link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+
+<header>
+  <h1>TRIAL 07</h1>
+  <p>Aim</p>
+</header>
+
+<main>
+  <p>Hit the target 3 times!</p>
+
+  <button
+    id="target"
+    style="position:absolute;width:40px;height:40px;border-radius:50%;"
+  >●</button>
+
+  <p id="status">HIT 0 / 3</p>
+
+  <a href="../index.html">← BACK</a>
+</main>
+
+<script src="../js/core.js"></script>
+<script>
+const GAME_ID = "game07";
+let hit = 0;
+
+moveTarget();
+
+target.onclick = () => {
+  hit++;
+  status.textContent = `HIT ${hit} / 3`;
+
+  if (hit >= 3) {
+    status.textContent = "SUCCESS";
+    addResult(GAME_ID, hit * 50, true);
+    target.disabled = true;
+    return;
+  }
+
+  moveTarget();
+};
+
+function moveTarget(){
+  target.style.left = Math.random() * 80 + "%";
+  target.style.top  = Math.random() * 60 + "%";
+}
+</script>
+
+</body>
+</html>

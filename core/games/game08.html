@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>TRIAL 08</title>
+<link rel="stylesheet" href="../css/common.css"></head>
+<body>
+<header><h1>TRIAL 08</h1><p>Color</p></header>
+<main>
+<h2 id="txt">RED</h2>
+<button onclick="ans(true)">YES</button>
+<button onclick="ans(false)">NO</button>
+<p id="res"></p>
+<a href="../index.html">← BACK</a>
+</main>
+
+<script src="../js/core.js"></script>
+<script>
+const GAME_ID="game08";
+const match=Math.random()<0.5;
+txt.style.color=match?"red":"blue";
+function ans(a){
+  const ok=a===match;
+  const score=ok?100:0;
+  res.textContent=ok?"SUCCESS":"FAIL";
+  addResult(GAME_ID,score,ok);
+}
+</script>
+</body>
+</html>

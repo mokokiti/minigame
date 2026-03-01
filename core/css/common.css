@@ -1,0 +1,173 @@
+/* =========================
+   CORE : common.css
+   ========================= */
+
+/* -------- 基本カラー -------- */
+:root{
+  --bg:#0e0f13;
+  --panel:#1a1c22;
+  --accent:#4cffc0;
+  --accent2:#4aa3ff;
+  --danger:#ff4c4c;
+  --text:#e8e8ea;
+  --sub:#9aa0a6;
+}
+
+/* -------- リセット -------- */
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  text-align:center;
+}
+
+/* -------- ヘッダー -------- */
+header{
+  padding:20px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  color:#000;
+}
+
+header h1{
+  margin:0;
+  letter-spacing:4px;
+}
+
+header p{
+  margin:6px 0 0;
+  font-size:14px;
+}
+
+/* -------- メイン -------- */
+main{
+  padding:20px;
+}
+
+/* -------- カード -------- */
+.card{
+  background:var(--panel);
+  padding:20px;
+  margin:20px auto;
+  max-width:320px;
+  border-radius:14px;
+  box-shadow:0 0 24px rgba(0,0,0,.45);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+}
+
+.card p{
+  color:var(--sub);
+}
+
+/* -------- ロック状態 -------- */
+.card.locked{
+  opacity:.35;
+  pointer-events:none;
+  position:relative;
+}
+
+.card.locked::after{
+  content:"LOCKED";
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:24px;
+  letter-spacing:4px;
+  color:#fff;
+  background:rgba(0,0,0,.6);
+  border-radius:14px;
+}
+
+/* -------- ボタン -------- */
+button{
+  padding:10px 22px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  background:var(--accent);
+  color:#000;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover{
+  opacity:.85;
+}
+
+button:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+/* -------- リンク -------- */
+a{
+  color:var(--accent2);
+  text-decoration:none;
+}
+
+/* -------- オープニング -------- */
+.opening{
+  position:fixed;
+  inset:0;
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+  animation:fadeIn 1s ease;
+}
+
+.opening h1{
+  font-size:48px;
+  letter-spacing:6px;
+  margin-bottom:10px;
+}
+
+.opening p{
+  color:var(--sub);
+}
+
+/* -------- ゲーム画面 -------- */
+#status{
+  font-size:24px;
+  margin:20px 0;
+}
+
+#result{
+  margin-top:10px;
+  font-weight:bold;
+}
+
+/* -------- ランキング -------- */
+ul{
+  list-style:none;
+  padding:0;
+}
+
+li{
+  padding:6px;
+  border-bottom:1px solid #333;
+  font-size:14px;
+}
+
+/* -------- アニメーション -------- */
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+/* スマホ誤タップ防止 */
+button{
+  touch-action: manipulation;
+}

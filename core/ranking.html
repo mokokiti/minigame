@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RANKING</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+
+<header>
+  <h1>RANKING</h1>
+  <p>TOP SCORES</p>
+</header>
+
+<main>
+  <div id="rankings"></div>
+  <br>
+  <a href="index.html">← BACK</a>
+</main>
+
+<script src="js/core.js"></script>
+<script>
+const games = [
+  {id:"game01", name:"TRIAL 01"},
+  {id:"game02", name:"TRIAL 02"},
+  {id:"game03", name:"TRIAL 03"},
+  {id:"game04", name:"TRIAL 04"},
+  {id:"game05", name:"TRIAL 05"},
+  {id:"game06", name:"TRIAL 06"},
+  {id:"game07", name:"TRIAL 07"},
+  {id:"game08", name:"TRIAL 08"},
+  {id:"game09", name:"TRIAL 09"},
+  {id:"game10", name:"TRIAL 10"},
+];
+
+const core = loadCore();
+const wrap = document.getElementById("rankings");
+
+games.forEach(g=>{
+  const list = (core.scores[g.id] || [])
+    .sort((a,b)=>b.score-a.score)
+    .slice(0,5);
+
+  const box = document.createElement("div");
+  box.className = "card";
+
+  let html = `<h2>${g.name}</h2>`;
+  if(list.length===0){
+    html += "<p>NO DATA</p>";
+  }else{
+    html += "<ol>";
+    list.forEach(r=>{
+      html += `<li>${r.score} (${r.date})</li>`;
+    });
+    html += "</ol>";
+  }
+
+  box.innerHTML = html;
+  wrap.appendChild(box);
+});
+</script>
+
+</body>
+</html>

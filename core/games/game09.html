@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>TRIAL 09</title>
+<link rel="stylesheet" href="../css/common.css"></head>
+<body>
+<header><h1>TRIAL 09</h1><p>Order</p></header>
+<main>
+<button onclick="p(1)">1</button>
+<button onclick="p(2)">2</button>
+<button onclick="p(3)">3</button>
+<p id="res"></p>
+<a href="../index.html">← BACK</a>
+</main>
+
+<script src="../js/core.js"></script>
+<script>
+const GAME_ID="game09";
+let n=1;
+function p(i){
+  if(i===n){ n++; if(n>3){
+    res.textContent="SUCCESS";
+    addResult(GAME_ID,120,true);
+  }}else{
+    res.textContent="FAIL";
+    addResult(GAME_ID,0,false);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORE</title>
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+
+<!-- オープニング（初回のみ） -->
+<div id="opening" class="opening">
+  <h1 id="opTitle"></h1>
+  <p id="opSub"></p>
+
+  <p id="langLabel">LANGUAGE</p>
+  <button onclick="setLang('ja')">日本語</button>
+  <button onclick="setLang('en')">English</button>
+
+  <br><br>
+  <button onclick="startApp()">▶ START</button>
+</div>
+
+<header>
+  <h1 id="title"></h1>
+  <p id="subtitle"></p>
+  <p id="coreStatus"></p>
+<a href="ranking.html">🏆 RANKING</a>
+</header>
+
+<main>
+  <!-- TRIAL 01 -->
+  <div class="card" data-game="game01">
+    <h2>TRIAL 01</h2>
+    <p>Reaction</p>
+    <a href="games/game01.html"><button>START</button></a>
+  </div>
+
+  <!-- TRIAL 02 -->
+  <div class="card" data-game="game02">
+    <h2>TRIAL 02</h2>
+    <p>Click Rush</p>
+    <a href="games/game02.html"><button>START</button></a>
+  </div>
+
+  <!-- TRIAL 03 -->
+  <div class="card" data-game="game03">
+    <h2>TRIAL 03</h2>
+    <p>Memory</p>
+    <a href="games/game03.html"><button>START</button></a>
+  </div>
+<div class="card" data-game="game04">
+  <h2>TRIAL 04</h2><p>Reverse</p>
+  <a href="games/game04.html"><button>START</button></a>
+</div>
+
+<div class="card" data-game="game05">
+  <h2>TRIAL 05</h2><p>Timing</p>
+  <a href="games/game05.html"><button>START</button></a>
+</div>
+
+<div class="card" data-game="game06">
+  <h2>TRIAL 06</h2><p>Math</p>
+  <a href="games/game06.html"><button>START</button></a>
+</div>
+
+<div class="card" data-game="game07">
+  <h2>TRIAL 07</h2><p>Aim</p>
+  <a href="games/game07.html"><button>START</button></a>
+</div>
+
+<div class="card" data-game="game08">
+  <h2>TRIAL 08</h2><p>Color</p>
+  <a href="games/game08.html"><button>START</button></a>
+</div>
+
+<div class="card" data-game="game09">
+  <h2>TRIAL 09</h2><p>Order</p>
+  <a href="games/game09.html"><button>START</button></a>
+</div>
+
+<div class="card" data-game="game10">
+  <h2>TRIAL 10</h2><p>Endurance</p>
+  <a href="games/game10.html"><button>START</button></a>
+</div>
+</main>
+
+<!-- JS（順番重要） -->
+<script src="js/lang.js"></script>
+<script src="js/core.js"></script>
+<script src="js/unlock.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
